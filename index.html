@@ -66,6 +66,8 @@
   #say input { flex:1; height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--control); background:var(--ground); color:var(--text); }
   #say input::placeholder { color:var(--faint); }
   #say span { color:var(--faint); white-space:nowrap; }
+  #stop { height:56px; padding:0 40px; border:0; border-radius:999px; background:var(--negative); color:#fff; font-size:20px; font-weight:600; cursor:pointer; flex:none; touch-action:manipulation; }
+  #stop:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 
   /* the pipeline: one command's journey, stage by stage */
   aside { display:flex; flex-direction:column; gap:var(--gap); min-height:0; }
@@ -96,6 +98,7 @@
   .pill.sent { background:var(--raised); color:var(--muted); }
   .empty { color:var(--faint); padding:12px 0; }
 
+  @media (max-width: 1200px) { #say span { display:none; } }
   @media (max-width: 900px) {
     header { padding:0 16px; height:56px; } #status { display:none; }
     main { grid-template-columns:1fr; padding:var(--gap) 16px 16px; }
@@ -119,7 +122,8 @@
     <div class="stage"><canvas id="c" width="800" height="800" aria-label="Turtle position and trail"></canvas></div>
     <form id="say" autocomplete="off">
       <input id="typed" placeholder="Or type it: go forward two meters" aria-label="Type a command">
-      <span>Arrow keys drive · space stops · V swaps view</span>
+      <button id="stop" type="button">STOP</button>
+      <span>Arrows drive · space / Esc stops · V view</span>
     </form>
   </section>
 
@@ -293,7 +297,10 @@ function render() {
 }
 
 // ---------- Inputs: keys (classic teleop), typed, voice ----------
+const stopNow = source => direct(source, { name: "stop", arguments: {} });
+$("stop").onclick = () => stopNow("button");
 addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); stopNow("esc"); return; } // before the INPUT check: stops even while typing
   if (e.target.tagName === "INPUT") return;
   if (e.key === "v") { topView = !topView; return; }
   const map = { ArrowUp: ["↑", "move", { dir: "forward", distance: 1 }], ArrowDown: ["↓", "move", { dir: "backward", distance: 1 }],

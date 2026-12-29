@@ -22,7 +22,7 @@ python3 serve.py                                   # opens http://localhost:8000
 Wait for **Start microphone** and **rosbridge: connected**, then click Start microphone and speak.
 
 - The page needs internet when it opens: it loads the Moonshine library and downloads the speech model. After that, it works with Wi-Fi off. Do not reload while offline.
-- No microphone? Type in the box under the turtle, written like the speech engine writes it: `Move 100 meters.` Arrow keys drive, space stops.
+- No microphone? Type in the box under the turtle, written like the speech engine writes it: `Move 100 meters.` Arrow keys drive; the **STOP** button, space or Esc stops (Esc also works while typing).
 - `?theme=dark` on the address gives the dark theme.
 
 ## The gate
